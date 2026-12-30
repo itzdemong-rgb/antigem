@@ -63,6 +63,12 @@ jobs:
               -dname "CN=NovaGem, OU=Mobile IDE, O=NovaGem, C=IN"
           fi
 
+      - name: Publish or check the Network Interceptor engine
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NETCAP_REPO: ${{ github.repository }}
+        run: bash scripts/netcap_release/netcap_release.sh ci
+
       - name: Build NovaGem arm64 release APK
         env:
           VERSION_NAME: ${{ steps.version.outputs.name }}
