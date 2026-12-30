@@ -361,20 +361,6 @@
             </intent-filter>
         </service>
 
-        <!-- Android Automation (android_automation_mcp): screen reading, gestures and screenshots -->
-        <service
-            android:name="ai.antigem.data.automation.AutomationAccessibilityService"
-            android:label="@string/accessibility_service_name"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.accessibilityservice.AccessibilityService" />
-            </intent-filter>
-            <meta-data
-                android:name="android.accessibilityservice"
-                android:resource="@xml/automation_accessibility_service" />
-        </service>
-
         <!-- Jarvis hands-free mode: keeps the microphone available while it listens for the wake phrase -->
         <service
             android:name="ai.antigem.data.jarvis.JarvisService"
@@ -748,26 +734,13 @@
         <activity
             android:name="ai.antigem.ui.settings.ManageSpaceActivity"
             android:exported="true"
-            android:label="AntiGem Space Manager"
+            android:label="NovaGem Space Manager"
             android:theme="@style/Theme.Gemini">
             <intent-filter>
                 <action android:name="android.intent.action.MANAGE_SPACE" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
-
-        <!-- Device Admin Receiver for Accidental Uninstall Protection -->
-        <receiver
-            android:name="ai.antigem.data.admin.AntiGemDeviceAdminReceiver"
-            android:permission="android.permission.BIND_DEVICE_ADMIN"
-            android:exported="true">
-            <meta-data
-                android:name="android.app.device_admin"
-                android:resource="@xml/device_admin_policies" />
-            <intent-filter>
-                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
-            </intent-filter>
-        </receiver>
     </application>
 
 </manifest>
